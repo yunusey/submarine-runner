@@ -1,0 +1,23 @@
+[gd_scene format=4 uid="uid://5xlbysxea18m"]
+
+[ext_resource type="Script" uid="uid://tqipvgeq0fq2" path="res://Obstacle/Tentacle.gd" id="1_76avv"]
+[ext_resource type="Material" uid="uid://c1jrp2o61ptk0" path="res://Obstacle/tentacle.tres" id="2_1hbr7"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_1hbr7"]
+_surfaces = [{
+"aabb": AABB(-0.04698463, 0, -0.049240388, 0.09698463, 1, 0.098480776),
+"format": 34359738369,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 27,
+"vertex_data": PackedByteArray("AAAAAAAAgD8AAAAAzcxMPQAAAAAAAAAAy+IcPQAAAACWpAM9AAAAAAAAgD8AAAAAy+IcPQAAAACWpAM9qkAOPAAAAABKsEk9AAAAAAAAgD8AAAAAqkAOPAAAAABKsEk9zczMvAAAAACsXDE9AAAAAAAAgD8AAAAAzczMvAAAAACsXDE99XJAvQAAAABqF4w8AAAAAAAAgD8AAAAA9XJAvQAAAABqF4w89XJAvQAAAABqF4y8AAAAAAAAgD8AAAAA9XJAvQAAAABqF4y8zczMvAAAAACsXDG9AAAAAAAAgD8AAAAAzczMvAAAAACsXDG9qkAOPAAAAABKsEm9AAAAAAAAgD8AAAAAqkAOPAAAAABKsEm9y+IcPQAAAACWpAO9AAAAAAAAgD8AAAAAy+IcPQAAAACWpAO9zcxMPQAAAABQ6GGj")
+}]
+
+[node name="Tentacle" type="Node3D" unique_id=1456386202]
+script = ExtResource("1_76avv")
+num_vertices = 9
+radius = 0.05
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1793991581]
+material_override = ExtResource("2_1hbr7")
+mesh = SubResource("ArrayMesh_1hbr7")

@@ -3,21 +3,34 @@
 [ext_resource type="Script" uid="uid://bhpjmhhy8trxy" path="res://Obstacle/Obstacle.gd" id="1_enm7a"]
 [ext_resource type="Material" uid="uid://duuuf1pwug24p" path="res://Obstacle/obstacle.tres" id="2_5iw37"]
 
-[sub_resource type="SphereMesh" id="SphereMesh_e4dgc"]
-radial_segments = 96
-rings = 48
+[sub_resource type="Gradient" id="Gradient_l2avp"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_xv761"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_5iw37"]
+noise = SubResource("FastNoiseLite_xv761")
+color_ramp = SubResource("Gradient_l2avp")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_e4dgc"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_e4dgc"]
+material = ExtResource("2_5iw37")
 
 [node name="Obstacle" type="StaticBody3D" unique_id=2080187627 groups=["obstacle"]]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
 collision_layer = 4
 collision_mask = 2
 script = ExtResource("1_enm7a")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1863672046]
-material_override = ExtResource("2_5iw37")
-mesh = SubResource("SphereMesh_e4dgc")
+rotation_speed = null
+noise_map = SubResource("NoiseTexture2D_5iw37")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=704004712]
 shape = SubResource("SphereShape3D_e4dgc")
+
+[node name="Geometry" type="Node3D" parent="." unique_id=595484877]
+transform = Transform3D(0.576, 0, 0, 0, 0.576, 0, 0, 0, 0.576, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Geometry" unique_id=1863672046]
+mesh = SubResource("SphereMesh_e4dgc")
+
+[node name="Tentacles" type="Node3D" parent="Geometry" unique_id=1951577820]
