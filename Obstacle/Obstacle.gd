@@ -58,12 +58,12 @@ func update_tentacles() -> void:
 
     for stack in range(tentacle_stack_count + 1):
         var stack_angle = PI / 2 - float(stack) * stack_step
-        var xy := radius * cos(stack_angle)
-        var z := radius * sin(stack_angle)
+        var xz := radius * cos(stack_angle)
+        var y := radius * sin(stack_angle)
         for sector in range(tentacle_sector_count + 1):
             var sector_angle = float(sector) * sector_step
-            var x := xy * cos(sector_angle)
-            var y := xy * sin(sector_angle)
+            var x := xz * cos(sector_angle)
+            var z := xz * sin(sector_angle)
             var direction := Vector3(x, y, z)
             var tentacle: Tentacle = tentacle_scene.instantiate()
             var rotation_transform = make_basis(direction)
