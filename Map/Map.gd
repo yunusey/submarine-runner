@@ -23,14 +23,8 @@ var POSITIONS = [
     Vector2(1, -1), Vector2(1, 0), Vector2(1, 1),
 ]
 
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
     update_map()
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-    return
 
 func update_map():
     if not has_node("Tunnel"):
