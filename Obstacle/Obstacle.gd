@@ -55,6 +55,8 @@ func update_tentacles() -> void:
     
     var stack_step := PI / tentacle_stack_count
     var sector_step := 2 * PI / tentacle_sector_count
+    var image: Image = noise_map.get_image()
+    var size = image.get_size()
 
     for stack in range(tentacle_stack_count + 1):
         var stack_angle = PI / 2 - float(stack) * stack_step
@@ -67,9 +69,13 @@ func update_tentacles() -> void:
             var direction := Vector3(x, y, z)
             var tentacle: Tentacle = tentacle_scene.instantiate()
             var rotation_transform = make_basis(direction)
-            var bw_value := noise_map.get_image().get_pixel(
-                float(stack) / tentacle_stack_count,
-                float(sector) / tentacle_sector_count
+            var bw_value := image.get_pixelv(
+                Vector2i(
+                    Vector2(
+                        float(stack) / float(tentacle_stack_count + 1),
+                        float(sector) / float(tentacle_sector_count + 1)
+                    ) * Vector2(size)
+                )
             ).r
             tentacle.height = lerp(
                 tentacle_height.x,

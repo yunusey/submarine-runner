@@ -32,5 +32,6 @@ func update_mesh():
         vertices.append(pos)
     var mesh := ArrayMesh.new()
     st.add_triangle_fan(vertices)
+    st.generate_normals()
     st.commit(mesh)
     $MeshInstance3D.mesh = mesh
