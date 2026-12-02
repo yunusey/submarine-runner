@@ -12,6 +12,7 @@ extends Node3D
         tunnel_size = new_tunnel_size
         update_mesh()
 
+
 func _ready() -> void:
     update_mesh()
 

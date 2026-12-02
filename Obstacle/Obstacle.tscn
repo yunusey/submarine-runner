@@ -19,7 +19,7 @@ color_ramp = SubResource("Gradient_l2avp")
 material = ExtResource("2_5iw37")
 
 [node name="Obstacle" type="StaticBody3D" unique_id=2080187627 groups=["obstacle"]]
-transform = Transform3D(0.96140707, -0.026949016, 0.27380663, 0.062375493, 0.9906277, -0.12151568, -0.26796573, 0.13390486, 0.9540775, 0, 0, 0)
+transform = Transform3D(0.9979464, -0.030073991, 0.056554776, 0.032419547, 0.9986321, -0.041024033, -0.055243645, 0.04277328, 0.99755627, 0, 0, 0)
 collision_layer = 4
 collision_mask = 2
 script = ExtResource("1_enm7a")
