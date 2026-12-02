@@ -1,4 +1,5 @@
 extends CharacterBody3D
+class_name Player
 
 @export var fan_rotation_speed: float = 2.0
 @export var player_speed: float = 10.0
@@ -28,8 +29,9 @@ func _physics_process(delta: float) -> void:
         Vector2(-1, -1),
         Vector2(1, 1)
     )
-    progress = fmod(progress + delta * player_speed, curve.get_baked_length())
-    var curve_transform = curve.sample_baked_with_rotation(progress)
+    progress = progress + delta * player_speed
+    var progress_wrap = fmod(progress, curve.get_baked_length())
+    var curve_transform = curve.sample_baked_with_rotation(progress_wrap)
     rotation = curve_transform.basis.get_euler()
     
     var current_position = position
@@ -45,7 +47,6 @@ var is_dead: bool = false
 func _on_collision(collision: KinematicCollision3D):
     if is_dead or not collision:
         return
-
     var collider: Node = collision.get_collider() as Node
     if collider.is_in_group("obstacle"):
         is_dead = true

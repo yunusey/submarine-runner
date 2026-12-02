@@ -22,7 +22,8 @@ script = ExtResource("1_r0du0")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1055678199]
 environment = SubResource("Environment_faiif")
 
-[node name="Map" parent="." unique_id=2060229778 instance=ExtResource("1_uu6xs")]
+[node name="Map" parent="." unique_id=2060229778 node_paths=PackedStringArray("player") instance=ExtResource("1_uu6xs")]
+player = NodePath("../Player")
 
 [node name="Camera" parent="." unique_id=632043938 node_paths=PackedStringArray("player") instance=ExtResource("3_fos0i")]
 follow_by = 3.0
@@ -30,7 +31,6 @@ player = NodePath("../Player")
 curve = ExtResource("4_3dxm6")
 
 [node name="Player" parent="." unique_id=1329401847 instance=ExtResource("1_glv2v")]
-player_speed = 10.0
 curve = ExtResource("4_3dxm6")
 
 [connection signal="died" from="Player" to="." method="_on_player_died"]
