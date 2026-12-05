@@ -28,11 +28,13 @@
             ./icon.svg.import
             ./Camera
             ./External
+            ./Globals
             ./Main
             ./MainMenu
             ./Map
             ./Models
             ./Obstacle
+            ./Panel
             ./Player
             ./Tunnel
           ];
