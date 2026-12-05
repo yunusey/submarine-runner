@@ -10,16 +10,16 @@ noise_type = 2
 seed = 6
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_5iw37"]
+generate_mipmaps = false
 noise = SubResource("FastNoiseLite_xv761")
 color_ramp = SubResource("Gradient_l2avp")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_e4dgc"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_e4dgc"]
-material = ExtResource("2_5iw37")
 
 [node name="Obstacle" type="StaticBody3D" unique_id=2080187627 groups=["obstacle"]]
-transform = Transform3D(0.9979464, -0.030073991, 0.056554776, 0.032419547, 0.9986321, -0.041024033, -0.055243645, 0.04277328, 0.99755627, 0, 0, 0)
+transform = Transform3D(0.8752265, 0.24300484, -0.41824317, 0.17461495, 0.6476244, 0.7416821, 0.45109677, -0.72217125, 0.52438575, 0, 0, 0)
 collision_layer = 4
 collision_mask = 2
 script = ExtResource("1_enm7a")
@@ -33,6 +33,7 @@ shape = SubResource("SphereShape3D_e4dgc")
 transform = Transform3D(0.576, 0, 0, 0, 0.576, 0, 0, 0, 0.576, 0, 0, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Geometry" unique_id=1863672046]
+material_override = ExtResource("2_5iw37")
 mesh = SubResource("SphereMesh_e4dgc")
 
 [node name="Tentacles" type="Node3D" parent="Geometry" unique_id=1951577820]

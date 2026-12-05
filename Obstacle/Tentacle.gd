@@ -2,6 +2,8 @@
 extends Node3D
 class_name Tentacle
 
+@onready var material: StandardMaterial3D = $MeshInstance3D.get_active_material(0)
+
 @export var num_vertices: int = 5:
     set(new_num_vertices):
         num_vertices = new_num_vertices
@@ -35,3 +37,6 @@ func update_mesh():
     st.generate_normals()
     st.commit(mesh)
     $MeshInstance3D.mesh = mesh
+
+func fade_out() -> void:
+    material.albedo_color.a = 0.0

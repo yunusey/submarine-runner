@@ -29,16 +29,36 @@ offset_right = 20.5
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 10
 alignment = 1
 
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=251826365]
 layout_mode = 2
 theme_override_font_sizes/font_size = 128
 text = "Submarine Runner"
+horizontal_alignment = 3
 
 [node name="PlayButton" type="Button" parent="VBoxContainer" unique_id=1918236077]
 layout_mode = 2
 theme_override_font_sizes/font_size = 64
 text = "Play"
+
+[node name="GameStateContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=705963393]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="BestScoreLabel" type="Label" parent="VBoxContainer/GameStateContainer" unique_id=1732385826]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Best Score: <best-score>"
+
+[node name="NumPlaysLabel" type="Label" parent="VBoxContainer/GameStateContainer" unique_id=542431073]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "# of Plays: <num-plays>"
 
 [connection signal="pressed" from="VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]

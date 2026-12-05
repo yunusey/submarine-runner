@@ -37,7 +37,7 @@ func _ready() -> void:
     update_map()
 
 func _process(delta: float) -> void:
-    if not player:
+    if not player or Engine.is_editor_hint():
         return
         
     update_map()
@@ -51,7 +51,7 @@ func update_map():
     var num_segments := mini(total_segments, segment_limit)
     
     var player_progress := 0
-    if is_instance_valid(player):
+    if player:
         player_progress = player.progress
     
     var player_index := maxi(
@@ -77,7 +77,6 @@ func create_segments(start_index: int, end_index: int) -> void:
 
     for i in range(actual_start, end_index):
         var curve_pos = padding_length + i * segment_length
-        print(curve_pos)
         var segment = create_segment(curve_pos)
         segments.append(
             {"index": i, "segment": segment}

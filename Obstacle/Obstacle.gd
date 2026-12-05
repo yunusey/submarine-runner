@@ -56,6 +56,12 @@ func update_tentacles() -> void:
     var stack_step := PI / tentacle_stack_count
     var sector_step := 2 * PI / tentacle_sector_count
     var image: Image = noise_map.get_image()
+    # NOTE: To avoid race conditions for when _ready runs before the noise map
+    # is initialized.
+    if image == null:
+        await noise_map.changed
+        image = noise_map.get_image()
+
     var size = image.get_size()
 
     for stack in range(tentacle_stack_count + 1):
@@ -86,11 +92,10 @@ func update_tentacles() -> void:
             tentacle.position = direction
             tentacles.add_child(tentacle)
 
-func fade_in() -> void:
-    material.albedo_color.a = 1.0
-
 func fade_out() -> void:
     material.albedo_color.a = 0.3
+    for tentacle in $Geometry/Tentacles.get_children():
+        tentacle.fade_out()
 
 # NOTE: we map y-axis to (x, y, z) because the tentacle
 # points up, right? It should now point to (x, y, z).
