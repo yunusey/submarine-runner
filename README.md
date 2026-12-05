@@ -38,3 +38,4 @@ Inspirations and helpful resources that helped creation of this project.
     - [Blue Metal Plate Texture](https://polyhaven.com/a/blue_metal_plate): Used in submarine's radio and fan.
     - [Rock 04 Texture](https://polyhaven.com/a/rock_04): Used in obstacles.
     - [Marble Rock 02 Texture](https://polyhaven.com/a/marble_rock_02): Used in tunnel.
+- [SpaceMonoNerdFont](https://github.com/ryanoasis/nerd-fonts/tree/master/patched-fonts/SpaceMono) licensed under [SIL Open Font License](https://fonts.google.com/specimen/Space+Mono/license)
