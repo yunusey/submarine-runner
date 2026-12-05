@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://dptgjwfumomaa"]
+
+[ext_resource type="PackedScene" uid="uid://dltoy0poldqwe" path="res://Panel/Panel.tscn" id="1_6nq1p"]
+[ext_resource type="Script" uid="uid://h156mlwj1qan" path="res://Main/Main.gd" id="2_vwu4c"]
+[ext_resource type="PackedScene" uid="uid://c5ymabbxb5m5m" path="res://Map/Map.tscn" id="3_s61y0"]
+[ext_resource type="PackedScene" uid="uid://b2gu5qesimjlr" path="res://Camera/Camera.tscn" id="4_mtvho"]
+[ext_resource type="Curve3D" uid="uid://5nb48l8a787f" path="res://Tunnel/Path.tres" id="5_bg8i5"]
+[ext_resource type="PackedScene" uid="uid://db5o4s57pbo8n" path="res://Player/Player.tscn" id="6_kpmkm"]
+
+[sub_resource type="Environment" id="Environment_faiif"]
+ssao_enabled = true
+glow_enabled = true
+fog_light_color = Color(0.1403062, 0.6485203, 0.7623635, 1)
+fog_depth_curve = 0.11049094
+fog_depth_begin = 0.0
+fog_depth_end = 98.5
+volumetric_fog_albedo = Color(0, 0.53592616, 0.89911026, 1)
+volumetric_fog_emission = Color(0.30311507, 0.6391897, 0.7404267, 1)
+volumetric_fog_emission_energy = 0.0
+
+[node name="MainWithUI" type="Control" unique_id=1502707597]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" parent="." unique_id=1386378343 node_paths=PackedStringArray("player") instance=ExtResource("1_6nq1p")]
+layout_mode = 1
+player = NodePath("../CanvasLayer/Main/Player")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1426503455]
+
+[node name="Main" type="Node3D" parent="CanvasLayer" unique_id=1983085931]
+script = ExtResource("2_vwu4c")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="CanvasLayer/Main" unique_id=1055678199]
+environment = SubResource("Environment_faiif")
+
+[node name="Map" parent="CanvasLayer/Main" unique_id=2060229778 node_paths=PackedStringArray("player") instance=ExtResource("3_s61y0")]
+player = NodePath("../Player")
+
+[node name="Camera" parent="CanvasLayer/Main" unique_id=632043938 node_paths=PackedStringArray("player") instance=ExtResource("4_mtvho")]
+follow_by = 3.0
+player = NodePath("../Player")
+curve = ExtResource("5_bg8i5")
+
+[node name="Player" parent="CanvasLayer/Main" unique_id=1329401847 instance=ExtResource("6_kpmkm")]
+unique_name_in_owner = true
+curve = ExtResource("5_bg8i5")
+
+[connection signal="died" from="CanvasLayer/Main/Player" to="CanvasLayer/Main" method="_on_player_died"]

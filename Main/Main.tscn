@@ -7,6 +7,7 @@
 [ext_resource type="Curve3D" uid="uid://5nb48l8a787f" path="res://Tunnel/Path.tres" id="4_3dxm6"]
 
 [sub_resource type="Environment" id="Environment_faiif"]
+ssao_enabled = true
 glow_enabled = true
 fog_light_color = Color(0.1403062, 0.6485203, 0.7623635, 1)
 fog_depth_curve = 0.11049094
@@ -31,6 +32,7 @@ player = NodePath("../Player")
 curve = ExtResource("4_3dxm6")
 
 [node name="Player" parent="." unique_id=1329401847 instance=ExtResource("1_glv2v")]
+unique_name_in_owner = true
 curve = ExtResource("4_3dxm6")
 
 [connection signal="died" from="Player" to="." method="_on_player_died"]

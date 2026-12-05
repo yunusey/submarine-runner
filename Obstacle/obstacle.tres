@@ -1,6 +1,7 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://duuuf1pwug24p"]
 
 [resource]
+resource_local_to_scene = true
 transparency = 3
 alpha_hash_scale = 1.0
 alpha_antialiasing_mode = 0
