@@ -21,9 +21,6 @@ class_name Obstacle
         tentacle_height = new_tentacle_height
         update_tentacles()
 @export_range(0, 100, 0.1) var rotation_speed: float = 1.0
-## Why noise map? I think it's nice to have consistency for the obstacle
-## produced if everything is kept same. Also, noise maps are pretty cool!
-@export var noise_map: Texture2D
 
 
 const TENTACLE_HEIGHT: float = 1.
@@ -84,14 +81,6 @@ func update_tentacles() -> void:
     
     var stack_step := PI / tentacle_stack_count
     var sector_step := 2 * PI / tentacle_sector_count
-    var image: Image = noise_map.get_image()
-    # NOTE: To avoid race conditions for when _ready runs before the noise map
-    # is initialized.
-    if image == null:
-        await noise_map.changed
-        image = noise_map.get_image()
-
-    var size = image.get_size()
 
     var multi_mesh := MultiMesh.new()
     multi_mesh.transform_format = MultiMesh.TRANSFORM_3D
@@ -110,14 +99,7 @@ func update_tentacles() -> void:
             var x := xz * cos(sector_angle)
             var z := xz * sin(sector_angle)
             var direction := Vector3(x, y, z)
-            var bw_value := image.get_pixelv(
-                Vector2i(
-                    Vector2(
-                        float(stack) / float(tentacle_stack_count + 1),
-                        float(sector) / float(tentacle_sector_count + 1)
-                    ) * Vector2(size)
-                )
-            ).r
+            var bw_value := randf_range(0.0, 1.0)
             var height = lerp(
                 tentacle_height.x,
                 tentacle_height.y,
