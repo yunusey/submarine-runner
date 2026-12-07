@@ -3,9 +3,11 @@
 extends StaticBody3D
 class_name Obstacle
 
-@onready var tentacle_scene = preload("res://Obstacle/Tentacle.tscn")
 @onready var material: StandardMaterial3D = $Geometry/MeshInstance3D.get_active_material(0)
+@onready var tentacle_material: StandardMaterial3D = $Geometry/Tentacles.material_override
 
+
+@export var tentacle_vertices: int = 3
 @export var tentacle_stack_count: int = 10:
     set(new_tentacle_stack_count):
         tentacle_stack_count = new_tentacle_stack_count
@@ -22,6 +24,32 @@ class_name Obstacle
 ## Why noise map? I think it's nice to have consistency for the obstacle
 ## produced if everything is kept same. Also, noise maps are pretty cool!
 @export var noise_map: Texture2D
+
+
+const TENTACLE_HEIGHT: float = 1.
+const TENTACLE_RADIUS: float = 0.03
+const TENTACLE_VERTICES: int = 5
+static var tentacle_mesh: ArrayMesh
+static func build_tentacle_mesh() -> void:
+    # NOTE: if in editor, rebuild mesh each time so that we can preview
+    # what's going on :)
+    if tentacle_mesh != null and not Engine.is_editor_hint():
+        return
+
+    var st := SurfaceTool.new()
+    st.begin(Mesh.PRIMITIVE_TRIANGLES)
+    var vertices := PackedVector3Array()
+    vertices.append(Vector3(0, TENTACLE_HEIGHT, 0))
+    for v in range(TENTACLE_VERTICES + 1):
+        var theta := float(v) / float(TENTACLE_VERTICES) * 2 * PI
+        var pos := TENTACLE_RADIUS * Vector3(cos(theta), 0, sin(theta))
+        vertices.append(pos)
+    var mesh := ArrayMesh.new()
+    st.add_triangle_fan(vertices)
+    st.generate_normals()
+    st.commit(mesh)
+    tentacle_mesh = mesh
+
 
 var axis: Vector3
 var theta: float
@@ -44,6 +72,7 @@ func _process(delta: float) -> void:
 func update_tentacles() -> void:
     if not has_node("Geometry/MeshInstance3D"):
         return
+    build_tentacle_mesh()
     
     var sphere_mesh: SphereMesh = $Geometry/MeshInstance3D.mesh as SphereMesh
     var radius: float = sphere_mesh.radius
@@ -64,6 +93,14 @@ func update_tentacles() -> void:
 
     var size = image.get_size()
 
+    var multi_mesh := MultiMesh.new()
+    multi_mesh.transform_format = MultiMesh.TRANSFORM_3D
+    multi_mesh.mesh = tentacle_mesh
+    # 1 + 1 for poles
+    # (tentacle_stack_count - 1) * (tentacle_sector_count + 1) for regulars
+    multi_mesh.instance_count = 1 + 1 + (tentacle_stack_count - 1) * (tentacle_sector_count + 1)
+
+    var instance: int = 0
     for stack in range(tentacle_stack_count + 1):
         var stack_angle = PI / 2 - float(stack) * stack_step
         var xz := radius * cos(stack_angle)
@@ -73,8 +110,6 @@ func update_tentacles() -> void:
             var x := xz * cos(sector_angle)
             var z := xz * sin(sector_angle)
             var direction := Vector3(x, y, z)
-            var tentacle: Tentacle = tentacle_scene.instantiate()
-            var rotation_transform = make_basis(direction)
             var bw_value := image.get_pixelv(
                 Vector2i(
                     Vector2(
@@ -83,19 +118,28 @@ func update_tentacles() -> void:
                     ) * Vector2(size)
                 )
             ).r
-            tentacle.height = lerp(
+            var height = lerp(
                 tentacle_height.x,
                 tentacle_height.y,
                 bw_value
             )
-            tentacle.transform = rotation_transform
-            tentacle.position = direction
-            tentacles.add_child(tentacle)
+            var rotation_transform := make_basis(direction)
+            var instance_basis := rotation_transform.scaled_local(Vector3(1, height, 1))
+            multi_mesh.set_instance_transform(
+                instance,
+                Transform3D(instance_basis, direction)
+            )
+            instance += 1
+            
+            # NOTE: if pole (xz = 0), just draw one and continue
+            if stack == 0 or stack == tentacle_stack_count:
+                break
+    
+    $Geometry/Tentacles.multimesh = multi_mesh
 
 func fade_out() -> void:
     material.albedo_color.a = 0.3
-    for tentacle in $Geometry/Tentacles.get_children():
-        tentacle.fade_out()
+    tentacle_material.albedo_color.a = 0.3
 
 # NOTE: we map y-axis to (x, y, z) because the tentacle
 # points up, right? It should now point to (x, y, z).
